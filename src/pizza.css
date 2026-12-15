@@ -1,0 +1,544 @@
+.pizzeria {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  height: 100svh;
+  min-height: 685px;
+  background:
+    radial-gradient(ellipse at 35% 70%, var(--glow), transparent 65%),
+    var(--surface);
+}
+.pizzeria:after {
+  mix-blend-mode: screen;
+  opacity: 0.085;
+}
+.pizza .brand {
+  font: 900 clamp(27px, 2.45vw, 50px)/1 var(--display);
+  letter-spacing: -0.055em;
+}
+.pizza .brand b {
+  transform: none;
+}
+.fire {
+  stroke-width: 1;
+}
+.pizza .switch {
+  color: inherit;
+  opacity: 0.8;
+}
+.pizza .switch:hover {
+  opacity: 1;
+  color: var(--detail);
+}
+.turntable {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  height: 100%;
+  width: 61%;
+  direction: inherit;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+  -webkit-user-select: none;
+}
+.turntable:active,
+.turntable:active button {
+  cursor: grabbing;
+}
+.platter {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  width: min(85vw, 140svh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -22%);
+  pointer-events: none;
+}
+.wood {
+  width: 100%;
+  height: 100%;
+  filter: brightness(0.76) saturate(0.86) drop-shadow(0 0 33px #000a);
+  will-change: transform;
+}
+.pie {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+  will-change: transform;
+  cursor: grab;
+}
+.pie[aria-hidden="true"] {
+  pointer-events: none;
+}
+.pie img {
+  width: 100%;
+  filter: drop-shadow(0 19px 16px #120a02a8);
+  pointer-events: none;
+}
+.garnish {
+  position: absolute;
+  z-index: 45;
+  top: -4%;
+  width: 62%;
+  height: 41%;
+  left: 19%;
+  pointer-events: none;
+  animation: garnish 0.44s ease-out;
+}
+.garnish img {
+  mask-image: radial-gradient(ellipse closest-side, #000 60%, transparent 100%);
+  position: absolute;
+  width: 12%;
+  filter: drop-shadow(1px 13px 9px #1209019c);
+}
+.garnish img:first-child {
+  left: 6%;
+  top: 24%;
+  transform: rotate(-37deg);
+}
+.garnish img:nth-child(2) {
+  top: 36%;
+  right: 2%;
+  width: 10%;
+  transform: rotate(33deg);
+}
+.garnish img:nth-child(3) {
+  top: 85%;
+  right: 9%;
+  width: 14%;
+  transform: rotate(-22deg);
+}
+@keyframes garnish {
+  from {
+    opacity: 0;
+    transform: scale(0.74);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.pizza-info {
+  position: absolute;
+  inset-inline-start: var(--pad);
+  width: 34%;
+  top: 51%;
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+.pizza-info button {
+  pointer-events: auto;
+}
+.pizza-text {
+  animation: appear 0.38s;
+}
+.pizza-info .eyebrow {
+  gap: 9px;
+}
+.pizza-info .eyebrow:before {
+  display: none;
+}
+.pizza-text h1 {
+  font-size: min(8.6vw, 14svh);
+  height: min(12.6vw, 21svh);
+  display: flex;
+  align-items: center;
+  font-weight: 900;
+  margin: 1svh 0;
+  line-height: 1.22;
+}
+[dir="ltr"] .pizza-text h1 {
+  font-size: min(7.4vw, 13svh);
+  letter-spacing: -0.035em;
+}
+.pizza-text h1.long,
+[dir="ltr"] .pizza-text h1.long {
+  font-size: min(4.6vw, 7.6svh);
+}
+.pizza-text p {
+  font-size: clamp(19px, 1.55vw, 30px);
+  max-width: 95%;
+  height: 3.55em;
+  line-height: 1.68;
+}
+.ingredients {
+  color: #d1c9be;
+  font-size: clamp(14px, 1.07vw, 21px);
+  height: 3.4em;
+  line-height: 1.6;
+  margin-top: 1svh;
+}
+.pizza-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 8px;
+  margin: 1svh 0 2.6svh;
+}
+.pizza-controls .details-link {
+  padding-inline: 10px;
+}
+@media (min-width: 901px) and (min-aspect-ratio: 1/1) {
+  .turntable {
+    width: 58%;
+  }
+  .platter {
+    width: min(80vw, 134svh);
+  }
+  .pizza-info {
+    width: 35%;
+  }
+  .pizza-text p {
+    max-width: 96%;
+  }
+  .pizza-text h1 {
+    font-size: min(7.6vw, 12.6svh);
+    height: min(12vw, 18svh);
+  }
+  .pizza-info {
+    top: 52%;
+  }
+}
+.order {
+  gap: 11px;
+  white-space: nowrap;
+  font-size: clamp(15px, 1.12vw, 23px);
+  padding-inline: 1.7em;
+  min-height: clamp(60px, 4.5vw, 81px);
+}
+
+[dir="rtl"] .order .money {
+  border-right: 1px solid #fff7;
+  margin-right: 0.42em;
+  padding-right: 1em;
+}
+[dir="ltr"] .order .money {
+  border-left: 1px solid #fff7;
+  margin-left: 0.42em;
+  padding-left: 1em;
+}
+.details-link {
+  gap: 8px;
+  font-size: clamp(14px, 1vw, 23px);
+  white-space: nowrap;
+}
+.details-link:hover {
+  color: var(--detail);
+}
+.dial {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.dial > span {
+  min-width: 70px;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+}
+.dial small {
+  font-size: 16px;
+  font-weight: 500;
+  opacity: 0.68;
+}
+.dial .circle {
+  width: 52px;
+  height: 52px;
+}
+.pizzeria .byline {
+  inset-inline-end: auto;
+  inset-inline-start: var(--pad);
+}
+#oven {
+  position: relative;
+  height: clamp(430px, 46vw, 740px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+#oven img {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+#oven > div {
+  position: absolute;
+  inset: 0;
+  padding: 0 8vw;
+  background: linear-gradient(270deg, #070e1af7, transparent 80%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+[dir="ltr"] #oven > div {
+  background: linear-gradient(90deg, #070e1af2, transparent 74%);
+}
+.quick,
+#reserve {
+  padding: 90px 10vw;
+}
+.quick h2 {
+  margin-bottom: 38px;
+}
+.quick button {
+  display: flex;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  justify-content: start;
+  gap: 3vw;
+  text-align: start;
+  padding: 16px 0;
+}
+.quick button img {
+  width: clamp(60px, 7vw, 110px);
+  transition: transform 0.4s;
+}
+.quick button:hover img {
+  transform: rotate(13deg);
+}
+.quick .money {
+  margin-inline-start: auto;
+  font-size: clamp(18px, 1.5vw, 25px);
+}
+#reserve {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 36px;
+  background: var(--panel);
+}
+#reserve h2 {
+  margin: 12px 0 24px;
+}
+#reserve form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  min-width: 0;
+}
+#reserve label {
+  min-width: 0;
+}
+#reserve input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  appearance: none;
+  min-height: 54px;
+  padding: 8px 13px;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font: inherit;
+  margin-top: 6px;
+  color-scheme: dark;
+}
+#reserve form p {
+  color: #ff947e;
+  grid-column: 1/-1;
+}
+.reserved {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+@media (max-width: 1230px) {
+  .pizza-controls {
+    flex-direction: column;
+    align-items: start;
+    gap: 7px;
+    margin: 1svh 0 2svh;
+  }
+  .pizza-info {
+    width: 36%;
+  }
+  .pizza-text p {
+    font-size: 17px;
+  }
+  .pizza .brand {
+    font-size: 25px;
+  }
+}
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .pizzeria {
+    height: auto;
+    min-height: max(100svh, 650px);
+    padding-top: var(--nav);
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .turntable {
+    position: relative;
+    width: 100%;
+    height: clamp(280px, 44svh, 107vw);
+    overflow: hidden;
+    mask-image: linear-gradient(#000 85%, transparent);
+  }
+  .platter {
+    top: 45%;
+    width: min(153vw, 81svh);
+    transform: translate(-50%, -20%);
+  }
+  .pie {
+    width: 40%;
+  }
+  .pizza-info {
+    position: relative;
+    inset: auto;
+    transform: none;
+    text-align: center;
+    width: min(92%, 570px);
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .pizza-info .eyebrow {
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .pizza-text {
+    width: 100%;
+  }
+  .pizza-text h1,
+  [dir="ltr"] .pizza-text h1 {
+    justify-content: center;
+    font-size: min(13vw, 7.8svh);
+    height: clamp(65px, 9svh, 100px);
+    margin: 4px auto;
+  }
+  .pizza-text h1.long,
+  [dir="ltr"] .pizza-text h1.long {
+    font-size: min(7.9vw, 4.7svh);
+  }
+  .pizza-text p {
+    display: grid;
+    align-items: center;
+    font-size: clamp(14px, 2.1svh, 20px);
+    margin: auto;
+    line-height: 1.6;
+    height: 3.25em;
+    max-width: 92%;
+  }
+  .ingredients {
+    font-size: clamp(12px, 1.55svh, 16px);
+    margin-top: 0;
+    height: 2.6em;
+  }
+  .pizza-controls {
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+  }
+  .order {
+    min-height: 54px;
+    font-size: 16px;
+  }
+  .dial {
+    position: absolute;
+    top: calc(-1 * clamp(280px, 44svh, 107vw) + 12px);
+    width: 100%;
+    justify-content: space-between;
+    inset-inline-start: 0;
+  }
+  .dial > span {
+    position: absolute;
+    top: calc(clamp(280px, 44svh, 107vw) - 62px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    background: #081426eb;
+    border-radius: 40px;
+    font-size: 16px;
+    padding: 2px 12px;
+  }
+  .dial .circle {
+    width: 44px;
+    height: 44px;
+    background: #08142685;
+    color: #fff;
+  }
+  .dial small {
+    font-size: 13px;
+  }
+  .pizzeria .byline {
+    display: none;
+  }
+  .quick,
+  #reserve {
+    padding: 65px 6vw;
+  }
+  #reserve {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+  .pizza .brand {
+    font-size: 19px;
+  }
+  .pizza .brand svg {
+    width: 21px;
+  }
+  #oven > div {
+    justify-content: end;
+    padding: 30px 6vw;
+    background: linear-gradient(transparent, #080f1dee) !important;
+  }
+  #oven img {
+    object-position: 40% 50%;
+  }
+  .quick button {
+    gap: 12px;
+  }
+  .quick button h3 {
+    font-size: 16px;
+  }
+  .quick .money {
+    font-size: 15px;
+  }
+  .quick .circle {
+    width: 36px;
+    height: 36px;
+  }
+  #reserve form {
+    gap: 18px 12px;
+  }
+  #reserve form button {
+    grid-column: 1/-1;
+  }
+  #reserve input {
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+}
+@media (max-height: 730px) and (max-width: 900px) {
+  .turntable {
+    height: 39svh;
+    min-height: 245px;
+  }
+  .platter {
+    width: min(145vw, 67svh);
+  }
+  .dial {
+    top: calc(-39svh + 6px);
+  }
+  .dial > span {
+    top: calc(39svh - 50px);
+  }
+  .pizza-info .eyebrow {
+    display: none;
+  }
+  .pizza-text h1,
+  [dir="ltr"] .pizza-text h1 {
+    height: 62px;
+  }
+}
